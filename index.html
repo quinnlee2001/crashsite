@@ -47,9 +47,9 @@ header{position:relative;text-align:center;padding:4rem 1rem 0;overflow:hidden;i
   background-size:200px 200px;animation:fall 14s linear infinite}
 @keyframes fall{to{background-position:40px 200px}}
 @media (prefers-reduced-motion:reduce){.beacon,.snowfall{animation:none}}
-.hub{position:absolute;left:.8rem;top:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.2rem .85rem .2rem .7rem;font-family:"Black Han Sans",sans-serif;font-size:.98rem;text-decoration:none;color:var(--snow);background:rgba(7,12,24,.72);border:2px solid var(--snow);box-shadow:3px 3px 0 var(--line)}
-.hub svg{width:18px;height:22px;flex:none}
-.hub:hover,.hub:focus-visible{background:var(--ember);color:var(--ink)}
+.hub{position:absolute;top:.6rem;left:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .85rem;border:1px solid currentColor;border-radius:6px;font-size:.95rem;line-height:1;text-decoration:none;color:var(--snow);background:rgba(0,0,0,.35)}
+.hub svg{width:17px;height:20px;flex:none}
+.hub:hover,.hub:focus-visible{color:var(--ink);background:var(--ember)}
 .sign{display:inline-block;margin:0 0 1.2rem;padding:.1rem .9rem;border:2px solid var(--snow);font-family:"Black Han Sans",sans-serif;font-size:1rem;letter-spacing:.18em;background:rgba(7,12,24,.6)}
 h1{margin:0;font-size:clamp(2.2rem,9vw,4.6rem);line-height:1.1}
 h1 img{display:block;width:min(100%,38rem);height:auto;margin:0 auto;filter:drop-shadow(0 6px 0 rgba(4,7,15,.55))}
@@ -173,8 +173,8 @@ b.w{color:var(--beacon);font-weight:700}
 .enter{text-align:center}
 .stamp{display:inline-block;margin-top:.6rem;padding:.7rem 1.6rem;font-family:"Black Han Sans",sans-serif;font-size:1.3rem;color:var(--dim);background:var(--panel);border:3px dashed var(--dim)}
 footer{text-align:center;color:var(--dim);padding:0 1rem 3rem;font-size:.92rem}
-footer a{display:inline-block;padding:.55rem .4rem;color:var(--snow);font-weight:700}
-footer a:hover{color:var(--ember)}
+footer .hubline a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:var(--ember);font-weight:700}
+footer .hubline a:hover,footer .hubline a:focus-visible{color:var(--snow)}
 footer .last{color:var(--snow);font-family:"Black Han Sans",sans-serif;font-size:1.2rem}
 
 .gate{position:fixed;inset:0;z-index:20;background:#04070f;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
@@ -212,9 +212,9 @@ body.gated{overflow:hidden}
   <div class="sky" aria-hidden="true"></div>
   <div class="trail" aria-hidden="true"></div>
   <div class="snowfall" aria-hidden="true"></div>
-  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 21V2.5h14V21M0 21h18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
+  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
   <p class="sign">꽃구름호 · 승객 안내</p>
-  <h1><img src="images/title.webp" alt="불시착한 사람, 여기 또 있습니다" width="1000" height="415"></h1>
+  <h1><img src="images/title-logo.webp" alt="불시착한 사람, 여기 또 있습니다" width="1000" height="415"></h1>
   <p class="one">먼저 떨어진 사람들이 당신을 기다립니다.</p>
   <p class="greet">「승객 여러분께 알려 드립니다. 본 선은 안전 착륙 신호를 따라 하강 중입니다. 좌석 벨트를…」</p>
   <p class="greet pen">"거짓말. 내가 두 번째라고? 열두 해 동안 한 번도 안 졌는데!"</p>
@@ -227,13 +227,14 @@ body.gated{overflow:hidden}
   <ul>
     <li><a href="#world">여울</a></li>
     <li><a href="#lore">배경</a></li>
+    <li><a href="#groups">다섯 무리</a></li>
     <li><a href="#places">장소</a></li>
-    <li><a href="#people">다섯 무리와 인물</a></li>
+    <li><a href="#people">등장인물</a></li>
     <li><a href="#start">시작</a></li>
     <li><a href="#numbers">숫자</a></li>
     <li><a href="#play">할 수 있는 일</a></li>
   </ul>
-  <span class="play" aria-disabled="true">크랙 공개 예정</span>
+  <span class="play" aria-disabled="true">공개 예정</span>
   </div>
 </nav>
 
@@ -273,7 +274,16 @@ body.gated{overflow:hidden}
     <li><b>위험한 것</b> 이 행성에 외계인이나 로봇, 사람 꼴의 다른 지성은 없습니다. 위험한 것은 겨울과 짐승과 사람입니다.</li>
   </ul>
 
-  <h3 class="sub">다섯 무리가 쥔 것</h3>
+  <h3 class="sub">당신의 자리</h3>
+  <ul class="life">
+    <li>당신은 꽃구름호의 잔해에 가장 먼저 닿은 사람, 또는 그 배에서 가장 먼저 기어 나온 사람입니다. 그래서 첫 몫을 쥐었고, 다섯 무리가 모두 당신에게 볼일이 생겼습니다.</li>
+    <li>해 온 일, 가진 것, 기술이 당신이 겨울을 나는 방법을 정합니다.</li>
+    <li>어느 무리와 겨울을 날지, 떠날 길을 찾을지, 이 땅에 뿌리내릴지는 당신이 정합니다.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="groups">
+  <h2>다섯 무리 <small>쥔 것과 형편</small></h2>
   <div class="fac">
 <div class="c-majung"><h4>마중네 <small>토박이</small></h4><dl><dt>쥔 것</dt><dd>땅과 짐승을 아는 법</dd><dt>형편</dt><dd>떨어진 사람을 &#x27;손님&#x27;으로 맞지만, 마을 안의 겨울 자리는 마을 회의가 정합니다. 산꼭대기로 가는 길목을 지키고 별지기 집안만 오르게 합니다.</dd></dl></div>
 <div class="c-gomul"><h4>고물촌 <small>열두 해 전의 화물선</small></h4><dl><dt>쥔 것</dt><dd>밭과 창고와 규칙</dd><dt>형편</dt><dd>겨울 지붕을 올릴 일손이 모자랍니다. 촌장이 정하면 든든호의 비상벨이 한 번 울립니다.</dd></dl></div>
@@ -282,13 +292,6 @@ body.gated{overflow:hidden}
 <div class="c-meon"><h4>먼별 탐사대 <small>회사</small></h4><dl><dt>쥔 것</dt><dd>장비와 전기</dd><dt>형편</dt><dd>착륙지에는 밤에도 불이 켜집니다. 입구의 깃발에는 &#x27;먼별은 당신을 구합니다&#x27;라고 적혀 있습니다. 누구를, 언제, 어디로 데려갈지는 아직 말하지 않았습니다.</dd></dl></div>
   </div>
   <p class="note">고물촌과 바른길 사이에는 창고를 턴 일로 묵은 원한이 있습니다. 마중네는 산길을 막고, 먼별은 잔해의 기록을 사고 싶어 합니다. 꽃구름 사람들은 오늘 처음 이 모든 것을 봅니다. 한 무리를 도우면 다른 무리가 압니다.</p>
-
-  <h3 class="sub">당신의 자리</h3>
-  <ul class="life">
-    <li>당신은 꽃구름호의 잔해에 가장 먼저 닿은 사람, 또는 그 배에서 가장 먼저 기어 나온 사람입니다. 그래서 첫 몫을 쥐었고, 다섯 무리가 모두 당신에게 볼일이 생겼습니다.</li>
-    <li>해 온 일, 가진 것, 기술이 당신이 겨울을 나는 방법을 정합니다.</li>
-    <li>어느 무리와 겨울을 날지, 떠날 길을 찾을지, 이 땅에 뿌리내릴지는 당신이 정합니다.</li>
-  </ul>
 </section>
 
 <section class="sheet" id="places">
@@ -304,7 +307,7 @@ body.gated{overflow:hidden}
 </section>
 
 <section class="sheet" id="people">
-  <h2>다섯 무리와 스무 명 <small>다들 볼일이 있습니다</small></h2>
+  <h2>등장인물 스무 명 <small>다들 볼일이 있습니다</small></h2>
   <p>떨어진 때가 다른 다섯 무리. 스무 명 모두 당신에게 먼저 다가올 까닭이 하나씩 있습니다.</p>
   <div class="filter" role="group" aria-label="무리 거르기"><button type="button" data-f="all" aria-pressed="true">전부</button><button type="button" class="c-majung" data-f="majung" aria-pressed="false">마중네</button><button type="button" class="c-gomul" data-f="gomul" aria-pressed="false">고물촌</button><button type="button" class="c-kkot" data-f="kkot" aria-pressed="false">꽃구름 사람들</button><button type="button" class="c-bareun" data-f="bareun" aria-pressed="false">바른길</button><button type="button" class="c-meon" data-f="meon" aria-pressed="false">먼별 탐사대</button></div>
 <div class="faction c-majung" data-f="majung">
@@ -451,7 +454,7 @@ body.gated{overflow:hidden}
 <footer>
   <p class="last">「승객 여러분, 좋은 겨울 되십시오.」</p>
   <p>이 안내는 가상의 이야기를 소개합니다. 실제 업체, 인물, 단체와 관계가 없습니다. 등장인물은 전원 성인입니다.</p>
-  <p><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
+  <p class="hubline"><a href="https://quinnlee2001.github.io/">QuinnlyIRL의 다른 이야기 보기 →</a></p>
 </footer>
 
 <script>
