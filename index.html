@@ -47,6 +47,9 @@ header{position:relative;text-align:center;padding:4rem 1rem 0;overflow:hidden;i
   background-size:200px 200px;animation:fall 14s linear infinite}
 @keyframes fall{to{background-position:40px 200px}}
 @media (prefers-reduced-motion:reduce){.beacon,.snowfall{animation:none}}
+.hub{position:absolute;left:.8rem;top:.6rem;z-index:2;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.2rem .85rem .2rem .7rem;font-family:"Black Han Sans",sans-serif;font-size:.98rem;text-decoration:none;color:var(--snow);background:rgba(7,12,24,.72);border:2px solid var(--snow);box-shadow:3px 3px 0 var(--line)}
+.hub svg{width:18px;height:22px;flex:none}
+.hub:hover,.hub:focus-visible{background:var(--ember);color:var(--ink)}
 .sign{display:inline-block;margin:0 0 1.2rem;padding:.1rem .9rem;border:2px solid var(--snow);font-family:"Black Han Sans",sans-serif;font-size:1rem;letter-spacing:.18em;background:rgba(7,12,24,.6)}
 h1{margin:0;font-size:clamp(2.2rem,9vw,4.6rem);line-height:1.1}
 h1 img{display:block;width:min(100%,38rem);height:auto;margin:0 auto;filter:drop-shadow(0 6px 0 rgba(4,7,15,.55))}
@@ -170,6 +173,8 @@ b.w{color:var(--beacon);font-weight:700}
 .enter{text-align:center}
 .stamp{display:inline-block;margin-top:.6rem;padding:.7rem 1.6rem;font-family:"Black Han Sans",sans-serif;font-size:1.3rem;color:var(--dim);background:var(--panel);border:3px dashed var(--dim)}
 footer{text-align:center;color:var(--dim);padding:0 1rem 3rem;font-size:.92rem}
+footer a{display:inline-block;padding:.55rem .4rem;color:var(--snow);font-weight:700}
+footer a:hover{color:var(--ember)}
 footer .last{color:var(--snow);font-family:"Black Han Sans",sans-serif;font-size:1.2rem}
 
 .gate{position:fixed;inset:0;z-index:20;background:#04070f;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
@@ -207,6 +212,7 @@ body.gated{overflow:hidden}
   <div class="sky" aria-hidden="true"></div>
   <div class="trail" aria-hidden="true"></div>
   <div class="snowfall" aria-hidden="true"></div>
+  <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 21V2.5h14V21M0 21h18" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
   <p class="sign">꽃구름호 · 승객 안내</p>
   <h1><img src="images/title.webp" alt="불시착한 사람, 여기 또 있습니다" width="1000" height="415"></h1>
   <p class="one">먼저 떨어진 사람들이 당신을 기다립니다.</p>
@@ -444,6 +450,7 @@ body.gated{overflow:hidden}
 <footer>
   <p class="last">「승객 여러분, 좋은 겨울 되십시오.」</p>
   <p>이 안내는 가상의 이야기를 소개합니다. 실제 업체, 인물, 단체와 관계가 없습니다. 등장인물은 전원 성인입니다.</p>
+  <p><a href="https://quinnlee2001.github.io/">Quinn의 다른 이야기 보기 →</a></p>
 </footer>
 
 <script>
