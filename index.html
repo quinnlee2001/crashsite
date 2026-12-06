@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>불시착한 사람, 여기 또 있습니다 | 떨어진 날 명단</title>
+<meta name="description" content="먼저 떨어진 사람들이 당신을 기다립니다. 배가 자꾸 떨어지는 행성에서 다섯 무리와 겨울을 준비하는 생존 군상극.">
+<meta property="og:title" content="불시착한 사람, 여기 또 있습니다">
+<meta property="og:description" content="먼저 떨어진 사람들이 당신을 기다립니다.">
+<meta property="og:image" content="https://quinnlee2001.github.io/crashsite/images/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1222; --deep:#070c18; --wall:#131c31; --panel:#1a2540; --line:#04070f;
+  --snow:#eef1f4; --dim:#95a0b5; --ember:#ff6a1a; --beacon:#59c8ff; --paper:#f1ead8; --ink:#141a26;
+  --majung:#8fb8cf; --gomul:#d9aa3a; --kkot:#b79be0; --bareun:#e2473d; --meon:#dfe9f2;
+}
+.c-majung{--c:var(--majung)} .c-gomul{--c:var(--gomul)} .c-kkot{--c:var(--kkot)} .c-bareun{--c:var(--bareun)} .c-meon{--c:var(--meon)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--night);color:var(--snow);font-family:"Noto Sans KR",sans-serif;font-size:17px;line-height:1.85;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--beacon);outline-offset:3px}
+h1,h2,h3,h4{font-family:"Black Han Sans",sans-serif;font-weight:400;letter-spacing:.01em}
+p{margin:0 0 1rem}
+.pen{font-family:"Nanum Pen Script",cursive;color:var(--ember)}
+
+header{position:relative;text-align:center;padding:4rem 1rem 0;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#060a16 0,#0d1830 46%,#1b2a4a 78%,#22345a 100%)}
+.sky{position:absolute;inset:0;z-index:-3;
+  background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 27% 9%,#cfe3ff,transparent),radial-gradient(1.6px 1.6px at 41% 24%,#fff,transparent),radial-gradient(1px 1px at 58% 12%,#fff,transparent),radial-gradient(1.4px 1.4px at 73% 21%,#cfe3ff,transparent),radial-gradient(1px 1px at 88% 8%,#fff,transparent),radial-gradient(1px 1px at 6% 36%,#fff,transparent),radial-gradient(1.4px 1.4px at 93% 33%,#fff,transparent),radial-gradient(1px 1px at 65% 38%,#cfe3ff,transparent),radial-gradient(1px 1px at 34% 41%,#fff,transparent);opacity:.8}
+.trail{position:absolute;z-index:-2;top:2.1rem;right:5%;width:min(26%,15rem);height:3px;pointer-events:none;border-radius:3px;transform:rotate(-24deg);transform-origin:right center;
+  background:linear-gradient(90deg,#ffe2bd 0,#ff8a3a 18%,rgba(255,106,26,.35) 60%,transparent 100%);box-shadow:0 0 10px 1px rgba(255,138,58,.55)}
+.trail::before{content:"";position:absolute;left:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:#fff1dc;box-shadow:0 0 12px 4px rgba(255,170,90,.8)}
+.ridge{position:relative;z-index:-1;height:clamp(110px,22vw,210px);margin:2.2rem -1rem 0}
+.ridge i{position:absolute;inset:0;display:block}
+.ridge .far{background:#16233f;clip-path:polygon(0 70%,9% 52%,18% 62%,30% 30%,38% 46%,47% 20%,52% 6%,57% 22%,66% 44%,74% 34%,85% 58%,93% 48%,100% 62%,100% 100%,0 100%)}
+.ridge .near{background:var(--night);clip-path:polygon(0 88%,12% 70%,22% 80%,35% 62%,48% 78%,60% 66%,72% 82%,84% 68%,100% 84%,100% 100%,0 100%)}
+.ridge .cap{background:#e9eef5;opacity:.85;clip-path:polygon(47% 20%,52% 6%,57% 22%,54.5% 19%,52.4% 23%,50.4% 18%,48.6% 22%)}
+.beacon{position:absolute;left:52%;top:6%;width:10px;height:10px;margin:-9px 0 0 -5px;border-radius:50%;background:var(--beacon);box-shadow:0 0 10px 3px var(--beacon),0 0 46px 16px rgba(89,200,255,.45);animation:blink 3.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}44%{opacity:1}50%{opacity:.15}56%{opacity:1}}
+.snowfall{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 110px,#fff,transparent),radial-gradient(2px 2px at 150px 60px,#fff,transparent),radial-gradient(1.5px 1.5px at 60px 170px,#fff,transparent);
+  background-size:200px 200px;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:40px 200px}}
+@media (prefers-reduced-motion:reduce){.beacon,.snowfall{animation:none}}
+.sign{display:inline-block;margin:0 0 1.2rem;padding:.1rem .9rem;border:2px solid var(--snow);font-family:"Black Han Sans",sans-serif;font-size:1rem;letter-spacing:.18em;background:rgba(7,12,24,.6)}
+h1{margin:0;font-size:clamp(2.2rem,9vw,4.6rem);line-height:1.1}
+h1 img{display:block;width:min(100%,38rem);height:auto;margin:0 auto;filter:drop-shadow(0 6px 0 rgba(4,7,15,.55))}
+.one{margin:1.1rem auto 0;font-size:1.2rem;font-weight:700}
+.greet{margin:.7rem auto 0;max-width:34em;color:#c5cede;font-size:.98rem}
+.greet.pen{font-size:1.55rem;line-height:1.3;color:var(--ember);transform:rotate(-1.2deg)}
+header .one,header .greet{text-shadow:0 1px 3px #000,0 0 10px #000}
+.stats{list-style:none;margin:1.6rem auto 0;padding:0;max-width:34rem;display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--line);background:rgba(7,12,24,.82);box-shadow:6px 6px 0 var(--line)}
+.stats li{padding:.6rem .3rem;border-left:2px solid #2a3654;font-family:"Black Han Sans",sans-serif;line-height:1.2}
+.stats li:first-child{border-left:0}
+.stats b{display:block;font-weight:400;font-size:2rem;color:var(--ember)}
+.stats span{font-size:.95rem}
+
+nav{position:sticky;top:0;z-index:5;background:var(--line);border-top:3px solid var(--snow);border-bottom:3px solid var(--snow);margin-bottom:2.4rem}
+nav .bar{max-width:60rem;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .4rem;padding:0 .5rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap}
+nav a{display:block;padding:.55rem .8rem;font-family:"Black Han Sans",sans-serif;font-size:1.05rem;text-decoration:none}
+nav a:hover{color:var(--ember)}
+.play{display:inline-block;margin:.35rem 0;padding:.2rem .9rem;font-family:"Black Han Sans",sans-serif;font-size:1rem;color:var(--dim);background:var(--panel);border:2px dashed var(--dim);white-space:nowrap;cursor:default}
+@media (max-width:640px){
+  nav .bar{flex-wrap:nowrap;padding:0 .4rem 0 0}
+  nav ul{flex:1;min-width:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  nav ul::-webkit-scrollbar{display:none}
+  nav a{padding:.5rem .55rem;font-size:.98rem;white-space:nowrap}
+  .play{flex-shrink:0;font-size:.9rem;padding:.15rem .55rem}
+}
+
+main{max-width:56rem;margin:0 auto 4rem;padding:0 1rem}
+.sheet{background:var(--wall);border:3px solid var(--line);box-shadow:8px 8px 0 var(--line);padding:2.2rem clamp(1.1rem,5vw,3rem);margin-bottom:2rem;scroll-margin-top:4rem}
+h2{font-size:2rem;line-height:1.2;margin:0 0 1.1rem;padding-bottom:.4rem;border-bottom:4px solid var(--snow)}
+h2 small{font-family:"Nanum Pen Script",cursive;font-size:1.5rem;color:var(--ember);margin-left:.5rem}
+h3{font-size:1.4rem;margin:0}
+h3 small,h4 small{font-family:"Noto Sans KR",sans-serif;font-size:.85rem;color:var(--dim);margin-left:.3rem}
+@media (max-width:540px){h2 small{display:block;margin:.1rem 0 0}}
+.note{color:var(--dim);font-size:.95rem}
+b.w{color:var(--beacon);font-weight:700}
+.sub{margin:2rem 0 .6rem;color:var(--ember)}
+
+.words{margin:1.4rem 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.words div{background:var(--panel);border:2px solid var(--line);padding:.6rem .8rem}
+.words dt{font-family:"Black Han Sans",sans-serif;font-size:1.1rem;color:var(--beacon)}
+.words dd{margin:0;font-size:.93rem;line-height:1.6}
+@media (max-width:540px){.words{grid-template-columns:1fr}}
+
+.timeline{list-style:none;margin:0;padding:0 0 0 1.1rem;border-left:4px solid #2a3654}
+.timeline li{position:relative;padding:.35rem 0 .6rem .9rem}
+.timeline li::before{content:"";position:absolute;left:-1.52rem;top:.95rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--ember);border:2px solid var(--line)}
+.timeline b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.1rem;color:var(--ember)}
+.life{list-style:none;margin:0;padding:0}
+.life li{padding:.5rem 0 .5rem 1.3rem;position:relative;border-top:1px dashed #2f3c5c}
+.life li:first-child{border-top:0}
+.life li::before{content:"";position:absolute;left:.1rem;top:1.15rem;width:.55rem;height:.55rem;background:var(--beacon);border:2px solid var(--line)}
+.life b{color:var(--beacon)}
+.fac{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1rem 0}
+.fac>div{border-left:8px solid var(--c);background:var(--panel);border-top:2px solid var(--line);border-right:2px solid var(--line);border-bottom:2px solid var(--line);padding:.75rem 1rem}
+.fac>div:last-child{grid-column:1/-1}
+.fac h4,.stat h4{margin:0;font-size:1.25rem;color:var(--c,var(--snow))}
+.fac dl,.stat dl{margin:.4rem 0 0;display:grid;grid-template-columns:max-content 1fr;column-gap:.6rem;row-gap:.25rem;font-size:.93rem;line-height:1.65}
+.fac dt,.stat dt{font-weight:700;color:var(--dim)}
+.fac dd,.stat dd{margin:0}
+
+.places{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.place{background:var(--panel);border:3px solid var(--line);border-top:8px solid var(--c);box-shadow:5px 5px 0 var(--line)}
+.place div{padding:.6rem .9rem .8rem}
+.place b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.3rem;color:var(--c)}
+.place i{display:block;font-style:normal;font-size:.82rem;color:var(--dim);font-weight:700}
+.place span{display:block;font-size:.93rem;line-height:1.65;margin-top:.25rem}
+@media (max-width:640px){.places,.fac{grid-template-columns:1fr}.fac dl,.stat dl{grid-template-columns:1fr;row-gap:0}.fac dd,.stat dd{margin-bottom:.35rem}}
+
+.filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 .2rem}
+.filter button{font-family:"Black Han Sans",sans-serif;font-size:1rem;padding:.25rem .8rem;color:var(--snow);background:var(--panel);border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--c,var(--ember));color:var(--ink)}
+.faction{border-left:12px solid var(--c);padding:.2rem 0 .2rem 1rem;margin-top:2rem}
+.faction[hidden]{display:none}
+.faction h3 em{font-style:normal;color:var(--c)}
+.faction>p{margin:.2rem 0 .9rem;font-size:.97rem}
+.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.person{background:var(--panel);border:3px solid var(--line);display:grid;grid-template-columns:92px 1fr}
+.photo{background:repeating-linear-gradient(135deg,#202d4d 0 10px,#1b2743 10px 20px);border-right:3px solid var(--line);box-shadow:inset 0 -8px 0 var(--c);display:flex;align-items:center;justify-content:center}
+.photo span{font-family:"Black Han Sans",sans-serif;font-size:2.6rem;color:var(--c);opacity:.9}
+.person .txt{padding:.6rem .8rem .8rem;min-width:0}
+.person b{display:block;font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.3rem;line-height:1.25}
+.person small{display:block;color:var(--c);font-weight:700;font-size:.82rem;line-height:1.5}
+.job{display:block;font-size:.9rem;line-height:1.65;margin-top:.35rem;color:#c5cede}
+.job::before{content:"볼일 · ";color:var(--ember);font-weight:700}
+.say{display:block;quotes:"\201C" "\201D";font-weight:700;font-size:.9rem;line-height:1.6;margin-top:.45rem;padding-left:.55rem;border-left:4px solid var(--c)}
+@media (max-width:700px){.people{grid-template-columns:1fr}}
+
+.board{background:var(--paper);color:var(--ink);border:3px solid var(--line);padding:1.2rem 1.3rem 1.4rem;margin:1.2rem 0;position:relative;box-shadow:6px 6px 0 var(--line)}
+.board h3{text-align:center;margin-bottom:.8rem;border-bottom:3px double var(--ink);padding-bottom:.4rem}
+.board dl{margin:0;display:grid;grid-template-columns:7em 1fr;row-gap:.3rem}
+.board dt{font-weight:700}
+.board dd{margin:0;border-bottom:1px solid var(--ink);color:#5a6170;min-height:1.6em}
+.board .pen{display:block;margin:.8rem 0 0;font-size:1.6rem;line-height:1.25;transform:rotate(-1.5deg);text-align:right}
+@media (max-width:540px){.board dl{grid-template-columns:1fr}}
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1.2rem 0 0}
+.role{border:2px solid var(--line);border-left:8px solid var(--c,var(--dim));padding:.8rem 1rem;background:var(--panel)}
+.role h4{margin:0;font-size:1.2rem;color:var(--c,var(--snow))}
+.role p{margin:.3rem 0 0;font-size:.95rem;line-height:1.7}
+@media (max-width:540px){.roles{grid-template-columns:1fr}}
+.first{border:3px solid var(--line);background:var(--panel);padding:1rem 1.2rem;margin:1.2rem 0 0}
+.first p{margin:.3rem 0 0;font-size:.97rem}
+
+.stats7{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1.2rem 0}
+.stat{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--ember);padding:.8rem 1rem}
+.stat.wide{grid-column:1/-1}
+.stat .what{margin:.3rem 0 .4rem;font-size:.97rem}
+@media (max-width:640px){.stats7{grid-template-columns:1fr}}
+.cap{margin:1rem 0 0;font-weight:700;font-size:.93rem}
+.statline,.record{display:block;margin:.35rem 0 0;padding:.55rem .8rem;background:var(--deep);color:var(--snow);border:2px solid var(--beacon);font-family:"Noto Sans KR",sans-serif;font-size:.86rem;line-height:1.7;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.record{margin-top:.6rem}
+
+.todo{list-style:none;margin:0;padding:0}
+.todo li{position:relative;padding:.55rem 0 .55rem 1.6rem;border-top:1px dashed #2f3c5c}
+.todo li:first-child{border-top:0}
+.todo li::before{content:"";position:absolute;left:.1rem;top:1.15rem;width:.7rem;height:.7rem;background:var(--ember);border:2px solid var(--line)}
+.cmd{display:grid;grid-template-columns:max-content 1fr;column-gap:.9rem;row-gap:.2rem;margin:.6rem 0 0;font-size:.95rem}
+.cmd dt{font-weight:700;color:var(--beacon)}
+.cmd dd{margin:0}
+
+.enter{text-align:center}
+.stamp{display:inline-block;margin-top:.6rem;padding:.7rem 1.6rem;font-family:"Black Han Sans",sans-serif;font-size:1.3rem;color:var(--dim);background:var(--panel);border:3px dashed var(--dim)}
+footer{text-align:center;color:var(--dim);padding:0 1rem 3rem;font-size:.92rem}
+footer .last{color:var(--snow);font-family:"Black Han Sans",sans-serif;font-size:1.2rem}
+
+.gate{position:fixed;inset:0;z-index:20;background:#04070f;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
+.gate[hidden]{display:none}
+body.gated{overflow:hidden}
+.cabin{width:100%;max-width:27rem;margin:auto;background:#141d33;border:4px solid var(--line);box-shadow:0 0 0 3px #2a3654,0 0 90px rgba(255,106,26,.14);padding:2.4rem 1.5rem 2rem;text-align:center;position:relative;animation:shake 1.4s steps(1) 1}
+@keyframes shake{0%{transform:translate(0,0);filter:brightness(.3)}15%{transform:translate(-3px,2px);filter:brightness(1)}30%{transform:translate(3px,-2px);filter:brightness(.4)}45%{transform:translate(-2px,-1px);filter:brightness(1)}60%{transform:translate(2px,1px);filter:brightness(.6)}75%,100%{transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.cabin{animation:none}}
+.deck{margin:0 0 1.4rem;color:var(--dim);font-size:.9rem;letter-spacing:.12em}
+.pa{margin:0;padding:1.1rem 1rem;background:var(--deep);border:2px solid var(--beacon);color:var(--snow);font-size:1.02rem;line-height:1.8;text-align:left}
+.pa::before{content:"안내 방송";display:block;font-family:"Black Han Sans",sans-serif;font-size:.85rem;letter-spacing:.2em;color:var(--beacon);margin-bottom:.3rem}
+.cut{margin:1.2rem 0 0;font-family:"Nanum Pen Script",cursive;font-size:1.7rem;line-height:1.3;color:var(--ember);transform:rotate(-1.5deg)}
+.where{margin:.6rem 0 0;color:var(--dim);font-size:.9rem}
+.go{display:block;width:100%;margin-top:1.3rem;padding:.7rem;font-family:"Black Han Sans",sans-serif;font-size:1.35rem;color:var(--ink);background:var(--ember);border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);cursor:pointer}
+.go:hover{background:var(--snow)}
+.fine{margin:1rem 0 0;color:var(--dim);font-size:.8rem}
+.gate.out .cabin{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+@media (prefers-reduced-motion:reduce){.gate.out .cabin{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate" hidden>
+  <div class="cabin">
+    <p class="deck">꽃구름호 · 객실 안내</p>
+    <p class="pa">「승객 여러분께 알려 드립니다. 본 선은 안전 착륙 신호를 따라 하강 중입니다. 좌석 벨트를…」</p>
+    <p class="cut">방송은 거기서 끊겼습니다.</p>
+    <p class="where">오늘 새벽, 행성 여울의 남쪽 비탈.</p>
+    <button class="go" type="button" id="goBtn">잔해 밖으로</button>
+    <p class="fine">이 안내는 가상의 이야기를 소개합니다.</p>
+  </div>
+</div>
+
+<header>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="trail" aria-hidden="true"></div>
+  <div class="snowfall" aria-hidden="true"></div>
+  <p class="sign">꽃구름호 · 승객 안내</p>
+  <h1><img src="images/title.webp" alt="불시착한 사람, 여기 또 있습니다" width="1000" height="415"></h1>
+  <p class="one">먼저 떨어진 사람들이 당신을 기다립니다.</p>
+  <p class="greet">「승객 여러분께 알려 드립니다. 본 선은 안전 착륙 신호를 따라 하강 중입니다. 좌석 벨트를…」</p>
+  <p class="greet pen">"거짓말. 내가 두 번째라고? 열두 해 동안 한 번도 안 졌는데!"</p>
+  <ul class="stats" aria-label="숫자로 보는 작품"><li><b>20</b><span>등장인물</span></li><li><b>5</b><span>무리</span></li><li><b>6</b><span>장소</span></li><li><b>10</b><span>엔딩</span></li></ul>
+  <div class="ridge" aria-hidden="true"><i class="far"></i><i class="cap"></i><span class="beacon"></span><i class="near"></i></div>
+</header>
+
+<nav aria-label="목차">
+  <div class="bar">
+  <ul>
+    <li><a href="#world">여울</a></li>
+    <li><a href="#lore">배경</a></li>
+    <li><a href="#places">장소</a></li>
+    <li><a href="#people">다섯 무리와 인물</a></li>
+    <li><a href="#start">시작</a></li>
+    <li><a href="#numbers">숫자</a></li>
+    <li><a href="#play">할 수 있는 일</a></li>
+  </ul>
+  <span class="play" aria-disabled="true">크랙 공개 예정</span>
+  </div>
+</nav>
+
+<main>
+
+<section class="sheet" id="world">
+  <h2>행성 여울 <small>무게가 여섯, 웃음이 넷</small></h2>
+  <p>항로에서 벗어난 곳에 사람이 살 만한 행성 하나가 있습니다. 이름은 <b class="w">여울</b>. 몇십 년에 한 번씩 그 하늘을 지나가던 배가 무언가에 맞아 떨어집니다. 배는 부서져도 사람은 살아남고, 살아남은 사람은 이 땅에 남습니다. 그렇게 떨어진 때가 다른 사람들이 다섯 무리를 이루어 삽니다.</p>
+  <p>이 땅의 규칙은 하나입니다. 떨어진 배는 먼저 닿는 쪽의 몫입니다. 오늘 새벽 유람선 꽃구름호가 남쪽 비탈에 떨어졌고, 그 잔해 앞에 가장 먼저 선 사람이 당신입니다. 반년 가는 <b class="w">긴 겨울</b>까지 60일이 남았습니다. 먹을 것과 지붕과 함께할 사람을 모아야 합니다. 산꼭대기에서는 오늘 밤에도 푸른 불빛이 깜박입니다.</p>
+  <dl class="words">
+    <div><dt>여울</dt><dd>이 행성. 마중네는 그냥 '땅'이라고 부릅니다.</dd></div>
+    <div><dt>하늘배</dt><dd>마중네가 하늘에서 떨어진 배를 부르는 말.</dd></div>
+    <div><dt>손님</dt><dd>마중네가 떨어진 사람을 부르는 말.</dd></div>
+    <div><dt>첫 몫</dt><dd>떨어진 배에 가장 먼저 닿은 사람이 가지는 몫.</dd></div>
+    <div><dt>긴 겨울</dt><dd>반년 가는 겨울. 눈보라가 길을 막습니다.</dd></div>
+    <div><dt>명단</dt><dd>잔해 앞에서 적는 이름과 출신. 당신의 시작입니다.</dd></div>
+  </dl>
+</section>
+
+<section class="sheet" id="lore">
+  <h2>배경 <small>떨어진 순서대로</small></h2>
+  <h3 class="sub">어쩌다 이렇게 되었나</h3>
+  <ol class="timeline">
+    <li><b>아주 오래전</b>첫 배 마중호가 떨어졌습니다. 살아남은 사람들의 후손이 마중네입니다. 배의 기술은 잊었지만 말과 셈과 법은 남았고, 이 땅에서 사는 법은 누구보다 잘 압니다.</li>
+    <li><b>열두 해 전</b>화물선 든든호가 강가 들판에 떨어졌습니다. 그 사람들이 고물촌을 세웠습니다.</li>
+    <li><b>여섯 해 전</b>죄수 수송선 바른길호가 북쪽 협곡에 처박혔습니다. 살아남은 죄수들이 바른길입니다.</li>
+    <li><b>스무 날 전</b>성간 개발 회사의 먼별 탐사대가 착륙선을 타고 내려왔습니다. 떨어진 것이 아니라 내려온 유일한 무리이고, 모선은 궤도 밖에 있습니다.</li>
+    <li><b>오늘 새벽</b>유람선 꽃구름호가 남쪽 비탈에 떨어졌습니다. 생존 승객은 삼백.</li>
+  </ol>
+
+  <h3 class="sub">이 땅에서 사는 법</h3>
+  <ul class="life">
+    <li><b>먹을 것</b> 고물촌의 밭에서 나는 덩이뿌리(얼면 썩어서 묻어 두는 법이 따로 있습니다), 떼 지어 다니는 서리뿔의 고기와 털, 약이 되지만 많이 먹으면 앓는 쓴열매. 겨울이 오기 전에 창고를 채워야 합니다.</li>
+    <li><b>맞바꾸기</b> 무리마다 쓰던 돈이 달라 고기와 털, 덩이뿌리, 잔해의 부품과 연료, 일손을 맞바꿉니다.</li>
+    <li><b>잔해</b> 떨어진 배 안은 기울고 어둡습니다. 식량 상자, 담요, 연료, 부품, 약이 있지만 무너지는 칸과 새는 연료, 먼저 들어온 다른 무리가 기다립니다. 한 번에 다 뒤지지 못합니다.</li>
+    <li><b>겨울의 달력</b> 마중네는 울음새가 우는 날부터 남은 날을 셉니다. 서른 날쯤 지나면 첫눈이 오고, 쉰 날쯤에는 강이 얼고, 예순 날째부터 눈보라가 길을 막습니다. 긴털곰은 겨울 굴의 주인이고, 깃쥐 떼는 겨울 전에 창고로 몰려듭니다.</li>
+    <li><b>위험한 것</b> 이 행성에 외계인이나 로봇, 사람 꼴의 다른 지성은 없습니다. 위험한 것은 겨울과 짐승과 사람입니다.</li>
+  </ul>
+
+  <h3 class="sub">다섯 무리가 쥔 것</h3>
+  <div class="fac">
+<div class="c-majung"><h4>마중네 <small>토박이</small></h4><dl><dt>쥔 것</dt><dd>땅과 짐승을 아는 법</dd><dt>형편</dt><dd>떨어진 사람을 &#x27;손님&#x27;으로 맞지만, 마을 안의 겨울 자리는 마을 회의가 정합니다. 산꼭대기로 가는 길목을 지키고 별지기 집안만 오르게 합니다.</dd></dl></div>
+<div class="c-gomul"><h4>고물촌 <small>열두 해 전의 화물선</small></h4><dl><dt>쥔 것</dt><dd>밭과 창고와 규칙</dd><dt>형편</dt><dd>겨울 지붕을 올릴 일손이 모자랍니다. 촌장이 정하면 든든호의 비상벨이 한 번 울립니다.</dd></dl></div>
+<div class="c-kkot"><h4>꽃구름 사람들 <small>오늘의 유람선</small></h4><dl><dt>쥔 것</dt><dd>거의 없음</dd><dt>형편</dt><dd>연회 음식과 고운 옷은 있어도 겨울에 쓸 것은 없고, 겨울을 모릅니다. 항해사가 줄을 세워 배급합니다.</dd></dl></div>
+<div class="c-bareun"><h4>바른길 <small>죄수선</small></h4><dl><dt>쥔 것</dt><dd>사냥과 약탈</dd><dt>형편</dt><dd>붙잡은 사람은 감방 칸에 가두고 값을 부를 뿐 괴롭히지 않는다는 규칙이 있습니다. 협곡 입구의 망대에서 연기 신호를 올립니다.</dd></dl></div>
+<div class="c-meon"><h4>먼별 탐사대 <small>회사</small></h4><dl><dt>쥔 것</dt><dd>장비와 전기</dd><dt>형편</dt><dd>착륙지에는 밤에도 불이 켜집니다. 입구의 깃발에는 &#x27;먼별은 당신을 구합니다&#x27;라고 적혀 있습니다. 누구를, 언제, 어디로 데려갈지는 아직 말하지 않았습니다.</dd></dl></div>
+  </div>
+  <p class="note">고물촌과 바른길 사이에는 창고를 턴 일로 묵은 원한이 있습니다. 마중네는 산길을 막고, 먼별은 잔해의 기록을 사고 싶어 합니다. 꽃구름 사람들은 오늘 처음 이 모든 것을 봅니다. 한 무리를 도우면 다른 무리가 압니다.</p>
+
+  <h3 class="sub">당신의 자리</h3>
+  <ul class="life">
+    <li>당신은 꽃구름호의 잔해에 가장 먼저 닿은 사람, 또는 그 배에서 가장 먼저 기어 나온 사람입니다. 그래서 첫 몫을 쥐었고, 다섯 무리가 모두 당신에게 볼일이 생겼습니다.</li>
+    <li>해 온 일, 가진 것, 기술이 당신이 겨울을 나는 방법을 정합니다.</li>
+    <li>어느 무리와 겨울을 날지, 떠날 길을 찾을지, 이 땅에 뿌리내릴지는 당신이 정합니다.</li>
+  </ul>
+</section>
+
+<section class="sheet" id="places">
+  <h2>장소 여섯 <small>다 걸어서 갑니다</small></h2>
+  <ul class="places">
+<li class="place c-kkot"><div><b>꽃구름호 잔해</b><i>남쪽 비탈</i><span>남쪽 비탈에 박힌 유람선. 연회장, 객실 층, 화물칸, 조종실. 둘레에 승객들의 천막.</span></div></li>
+<li class="place c-majung"><div><b>마중네 마을</b><i>산자락 숲</i><span>반쯤 묻힌 마중호의 뼈대를 기둥 삼아 짐승 가죽 지붕을 얹은 집들. 대장간의 콧노래.</span></div></li>
+<li class="place c-majung"><div><b>별 꼭대기</b><i>마을 위 산길로 반나절</i><span>사람 키 세 배쯤 되는 금속 기둥이 서 있고 밤마다 푸른 빛이 깜박입니다. 별지기 집안만 오릅니다.</span></div></li>
+<li class="place c-gomul"><div><b>고물촌</b><i>강가 들판</i><span>들판에 누운 든든호의 뒤쪽 절반이 마을 회관. 둘레에 흙집과 밭, 마흔 남짓이 삽니다.</span></div></li>
+<li class="place c-bareun"><div><b>바른길호 잔해</b><i>북쪽 협곡</i><span>협곡에 처박힌 죄수 수송선. 감방 칸이 숙소이고 서른 남짓이 삽니다.</span></div></li>
+<li class="place c-meon"><div><b>먼별 착륙지</b><i>평원 한가운데</i><span>흰 착륙선과 흰 천막 줄. 발전기가 돌아 밤에도 불이 켜집니다. 탐사대는 열둘.</span></div></li>
+  </ul>
+</section>
+
+<section class="sheet" id="people">
+  <h2>다섯 무리와 스무 명 <small>다들 볼일이 있습니다</small></h2>
+  <p>떨어진 때가 다른 다섯 무리. 스무 명 모두 당신에게 먼저 다가올 까닭이 하나씩 있습니다.</p>
+  <div class="filter" role="group" aria-label="무리 거르기"><button type="button" data-f="all" aria-pressed="true">전부</button><button type="button" class="c-majung" data-f="majung" aria-pressed="false">마중네</button><button type="button" class="c-gomul" data-f="gomul" aria-pressed="false">고물촌</button><button type="button" class="c-kkot" data-f="kkot" aria-pressed="false">꽃구름 사람들</button><button type="button" class="c-bareun" data-f="bareun" aria-pressed="false">바른길</button><button type="button" class="c-meon" data-f="meon" aria-pressed="false">먼별 탐사대</button></div>
+<div class="faction c-majung" data-f="majung">
+<h3><em>마중네</em> <small>토박이</small></h3>
+<p>첫 배의 후손. 성 없이 이름 하나로 삽니다. 땅과 짐승을 누구보다 잘 압니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>미</span></div><div class="txt"><b>미리내</b><small>여 · 34 · 별지기</small><span class="job">떨어진 사람을 손님으로 맞아 마을로 데려갑니다.</span><q class="say">손님, 별이 당신을 불렀어요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>누</span></div><div class="txt"><b>누리</b><small>여 · 26 · 조상의 이름자를 받은 딸</small><span class="job">하늘에서 온 건 다 제 몫이라며 당신의 물건을 구경하러 옵니다.</span><q class="say">그 반짝이는 건 누리님 거야.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>바</span></div><div class="txt"><b>바우</b><small>남 · 27 · 사냥꾼</small><span class="job">잔해 근처가 그의 사냥터입니다.</span><q class="say">거기, 얼음. 밟지 마.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>모</span></div><div class="txt"><b>모루</b><small>남 · 43 · 대장장이</small><span class="job">당신의 하늘 쇠붙이를 구경하러 옵니다.</span><q class="say">음, 이건 아직 살아 있다. 고쳐 주마.</q></div></li>
+</ul>
+</div>
+<div class="faction c-gomul" data-f="gomul">
+<h3><em>고물촌</em> <small>열두 해 전의 화물선</small></h3>
+<p>화물선 든든호 사람들. 밭과 창고와 규칙이 있고, 지붕 올릴 일손이 모자랍니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>사</span></div><div class="txt"><b>사공미옥</b><small>여 · 46 · 촌장</small><span class="job">지붕 일손을 구하거나 외부인을 막으러 옵니다.</span><q class="say">됐고, 지붕부터. 밥은 그다음.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>목</span></div><div class="txt"><b>목현수</b><small>남 · 31 · 농부</small><span class="job">겨울 지붕을 같이 올릴 사람을 찾습니다.</span><q class="say">맞아요, 그럴 수 있죠! 근데 저 사람 말도 맞아요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>단</span></div><div class="txt"><b>단새봄</b><small>여 · 22 · 잔해 뒤지기 일등</small><span class="job">오늘 처음 일등을 뺏어 간 당신을 보러 옵니다.</span><q class="say">누가 먼저 닿나 보자. 지는 사람이 짐 들기!</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>견</span></div><div class="txt"><b>견만복</b><small>남 · 50 · 창고지기</small><span class="job">촌장의 명으로 당신이 가져온 것을 세러 옵니다.</span><q class="say">예, 관리관님. 덩이뿌리 사백, 겨울까지 모자랍니다.</q></div></li>
+</ul>
+</div>
+<div class="faction c-kkot" data-f="kkot">
+<h3><em>꽃구름 사람들</em> <small>오늘의 유람선</small></h3>
+<p>오늘 새벽 떨어진 유람선의 생존자 삼백. 가진 것이 거의 없고 겨울을 모릅니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>동</span></div><div class="txt"><b>동방하경</b><small>여 · 38 · 일등 항해사</small><span class="job">승객들의 겨울 거처와 식량을 구하러 옵니다.</span><q class="say">승객 여러분께 알려 드립니다. 오늘 배급은 반으로 줄입니다.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>상</span></div><div class="txt"><b>상진혁</b><small>남 · 36 · 주방장</small><span class="job">무엇을 먹을 수 있는지 아는 사람을 찾습니다.</span><q class="say">그 풀 이리 줘! 먹을 수 있어? 먹어 보면 알지!</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>매</span></div><div class="txt"><b>매다정</b><small>여 · 25 · 객실 승무원</small><span class="job">당신이 누구 편이고 무엇을 가졌는지 알아보러 옵니다.</span><q class="say">손님, 불편한 건 없으세요? 그 상자, 안에 뭐가 들었어요?</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>편</span></div><div class="txt"><b>편지운</b><small>남 · 30 · 우편 배달부</small><span class="job">편지의 받는 사람을 찾습니다.</span><q class="say">저, 혹시 성함이… 아, 아니군요.</q></div></li>
+</ul>
+</div>
+<div class="faction c-bareun" data-f="bareun">
+<h3><em>바른길</em> <small>죄수선</small></h3>
+<p>여섯 해 전 떨어진 죄수 수송선의 죄수들. 사냥과 약탈로 삽니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>옹</span></div><div class="txt"><b>옹범수</b><small>남 · 44 · 우두머리</small><span class="job">첫 몫을 쥔 사람이 궁금해 직접 옵니다.</span><q class="say">아, 귀찮게… 그거 처음 보는 거야?</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>형</span></div><div class="txt"><b>형도화</b><small>여 · 37 · 교정 상담관</small><span class="job">다친 사람을 찾고 새로 온 사람의 이야기를 들으러 옵니다.</span><q class="say">그랬군요. 그래서요?</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>복</span></div><div class="txt"><b>복동수</b><small>남 · 24 · 막내 약탈자</small><span class="job">털러 왔다가 당신과 맞닥뜨립니다.</span><q class="say">야! 털러 왔다! …근데 이거 털어도 돼? 왜?</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>제</span></div><div class="txt"><b>제갈미란</b><small>여 · 31 · 사기꾼</small><span class="job">당신을 바른길에 들이려 합니다.</span><q class="say">무릎 꿇을 필요는 없어. 대신 내 옆에 서.</q></div></li>
+</ul>
+</div>
+<div class="faction c-meon" data-f="meon">
+<h3><em>먼별 탐사대</em> <small>구조하러 왔다는 회사</small></h3>
+<p>성간 개발 회사. 스무 날 전 착륙선으로 내려왔고 장비와 전기가 있습니다.</p>
+<ul class="people">
+<li class="person"><div class="photo" aria-hidden="true"><span>서</span></div><div class="txt"><b>서문혜진</b><small>여 · 42 · 탐사대장</small><span class="job">잔해의 기록 장치를 사러 옵니다.</span><q class="say">세 가지 조건입니다. 대가는 모선의 자리 하나입니다.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>팽</span></div><div class="txt"><b>팽현태</b><small>남 · 33 · 경비대원</small><span class="job">대장의 명으로 당신을 지켜봅니다.</span><q class="say">먼별은 당신을 구합니다. 자리가 남으면요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>계</span></div><div class="txt"><b>계서우</b><small>남 · 29 · 옛 기술 연구원</small><span class="job">잔해의 부품을 보러 옵니다.</span><q class="say">이 회로는, 수백 년 전 방식인데 아직 돌아가요… 죄송해요.</q></div></li>
+<li class="person"><div class="photo" aria-hidden="true"><span>평</span></div><div class="txt"><b>평소율</b><small>여 · 27 · 회장의 막내딸이자 말단</small><span class="job">&#x27;구조&#x27;를 믿고 당신을 명단에 올리러 옵니다.</span><q class="say">아, 그냥 소율이라고 불러요. 이거 제가 들게요.</q></div></li>
+</ul>
+</div>
+  <p class="note" style="margin-top:1.6rem">인물 그림은 준비 중입니다. 등장인물은 전원 성인입니다. 당신의 성별과 상관없이 스무 명 누구와도 가까워질 수 있고, 로맨스는 원하실 때만 진전됩니다.</p>
+</section>
+
+<section class="sheet" id="start">
+  <h2>시작 <small>이름부터 적어</small></h2>
+  <p>잔해 앞에서 명단을 한 번에 채워 보내면 그게 당신입니다. 빈칸은 되묻지 않고 '미기재'로 둡니다.</p>
+  <div class="board" aria-label="명단 양식 보기">
+    <h3>떨어진 날 명단</h3>
+    <dl>
+      <dt>나이 / 성별</dt><dd>이름은 대화 프로필대로</dd>
+      <dt>출신</dt><dd>원주민 / 정착민 / 갓 떨어짐 / 그 밖</dd>
+      <dt>해 온 일</dt><dd></dd>
+      <dt>가진 것</dt><dd></dd>
+      <dt>기술</dt><dd></dd>
+    </dl>
+    <span class="pen">첫 몫 가진 사람은 이름부터 적어. 다음 잔해는 내가 먼저고.</span>
+  </div>
+  <div class="roles">
+    <div class="role c-majung"><h4>원주민 (마중네)</h4><p>땅과 짐승을 알지만 하늘배의 글자는 모릅니다.</p></div>
+    <div class="role c-gomul"><h4>정착민 (고물촌)</h4><p>단새봄을 어릴 때부터 압니다.</p></div>
+    <div class="role c-kkot"><h4>갓 떨어짐 (꽃구름호)</h4><p>방금 잔해에서 나왔고 이 땅을 모릅니다.</p></div>
+    <div class="role"><h4>그 밖</h4><p>바른길, 먼별, 혼자 사는 사람… 적은 대로 됩니다.</p></div>
+  </div>
+  <div class="first">
+    <h3>첫 장면</h3>
+    <p>1일째 새벽 다섯 시 사십 분, 꽃구름호 잔해 앞. 숲 가장자리에서 마중네의 사냥꾼 바우가 활을 내린 채 이쪽을 보고, 고물촌의 단새봄이 비탈을 미끄러져 내려와 명단 판을 밀어 줍니다. 잔해 안에서는 사람 소리가 나고, 협곡에서는 연기 신호가 오르고, 평원의 착륙선이 시동을 겁니다.</p>
+  </div>
+</section>
+
+<section class="sheet" id="numbers">
+  <h2>상태창의 숫자 일곱 <small>겨울 장부</small></h2>
+  <p>응답마다 끝에 붙는 상태창의 '[스탯]' 줄에 숫자 일곱 개가 적힙니다. 겨울을 날 먹을 것과 지붕, 함께하는 사람과 그 기분, 바깥의 위협, 손에 쥔 부품, 그리고 당신의 몸입니다. 숫자는 이 줄에서만 셉니다. 걷기, 이동, 대화, 말뿐인 약속으로는 바뀌지 않고, 숫자를 고쳐 달라고 해도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다.</p>
+  <p>상태창 맨 위에는 며칠째인지, 겨울까지 며칠 남았는지, 몇 턴째인지, 지금 몇 시 몇 분인지, 어디인지가 적힙니다.</p>
+  <code class="record">[1일째｜겨울까지 60일｜0턴｜05:40｜꽃구름호 잔해]
+[하늘]: 연기 기둥 너머로 산꼭대기의 푸른 불빛이 깜박인다.
+[몸]: 멀쩡
+[스탯]: 식량 10｜거처 0｜사람 0｜기분 50｜위협 20｜부품 10｜부상 0
+[동행]: 없음</code>
+  <p class="cap">처음 숫자</p>
+  <p>식량 10, 거처 0, 사람 0, 기분 50, 위협 20, 부품 10, 부상 0. 명단에 적은 것만으로는 바뀌지 않고, 잔해를 뒤지고 사람을 만나면서 움직입니다.</p>
+  <p class="cap">잔해의 화물칸을 뒤진 날 (보기)</p>
+  <code class="statline">[스탯]: 식량 18(+8 식량 상자)｜거처 0｜사람 0｜기분 50｜위협 25(+5 큰 몫)｜부품 16(+6 부품)｜부상 10(+10 무너진 칸)</code>
+  <p class="cap">그 밤을 넘긴 아침 (보기)</p>
+  <code class="statline">[스탯]: 식량 17(-1 하루)｜거처 0｜사람 0｜기분 50｜위협 25｜부품 16｜부상 0(-10 하룻밤)</code>
+  <div class="stats7">
+<div class="stat"><h4>식량</h4><p class="what">함께하는 사람들이 긴 겨울을 날 먹을 것 가운데 모은 몫. 0에서 100까지.</p><dl><dt>오를 때</dt><dd>사냥, 채집, 잔해 뒤지기, 거래.</dd><dt>내릴 때</dt><dd>하루가 지날 때(함께하는 사람이 많으면 더).</dd><dt>반응</dt><dd>모자라면 창고지기가 숫자를 두 번 세고, 바닥이 보이면 누가 먼저 먹을지로 다툽니다. 가득하면 남이 탐낼 만해집니다. 다 떨어지면 몸이 상하기 시작합니다.</dd></dl></div>
+<div class="stat"><h4>거처</h4><p class="what">겨울을 날 지붕과 벽과 불. 0에서 100까지.</p><dl><dt>오를 때</dt><dd>짓거나 고친 날(사람과 부품이 있으면 더).</dd><dt>내릴 때</dt><dd>습격, 폭설, 불.</dd><dt>반응</dt><dd>낮으면 잔해 그늘이나 남의 처마 밑에서 잡니다. 벽이 서면 바람을 막고, 지붕이 오르면 눈을 막고 불 피울 자리가 생기고, 더 오르면 눈보라가 와도 안에서 밥을 합니다.</dd></dl></div>
+<div class="stat"><h4>사람</h4><p class="what">당신과 같은 자리에서 겨울을 나기로 한 사람의 수. 이름 있는 인물도 이름 없는 무리 사람도 셉니다.</p><dl><dt>오를 때</dt><dd>실제로 옮겨 온 때만(한 사람씩, 또는 무리째). 호감이나 약속만으로는 오르지 않습니다.</dd><dt>내릴 때</dt><dd>떠나거나 다치거나 죽을 때.</dd><dt>반응</dt><dd>혼자면 말 상대는 불뿐이고, 몇 사람이면 서로의 버릇을 다 알고, 마을이 되면 규칙과 회의가 생기고, 더 커지면 다툼도 일손도 커집니다.</dd></dl></div>
+<div class="stat"><h4>기분</h4><p class="what">함께하는 사람들의 기분. 0에서 100까지, 50에서 시작합니다. 함께하는 사람이 없으면 당신 혼자의 기분입니다.</p><dl><dt>오를 때</dt><dd>잔치, 좋은 결정, 따뜻한 밤.</dd><dt>내릴 때</dt><dd>굶주림, 추위, 다툼, 누가 다치거나 떠날 때.</dd><dt>반응</dt><dd>들뜨면 누가 노래를 시작하고 겨울이 덜 무섭습니다. 가라앉으면 불 곁에서 말이 줄고 뒤에서 말이 늡니다. 바닥 가까이면 누군가 짐을 쌉니다.</dd></dl></div>
+<div class="stat"><h4>위협</h4><p class="what">습격과 짐승의 기척. 0에서 100까지, 20에서 시작합니다.</p><dl><dt>오를 때</dt><dd>잔해에서 큰 몫을 가져가거나, 불을 크게 피우거나, 다른 무리와 틀어질 때. 겨울 짐승이 내려오면서 날이 갈수록 조금씩.</dd><dt>내릴 때</dt><dd>담을 세우고, 망을 보고, 협상할 때. 습격을 막아 내면 크게 내려갑니다.</dd><dt>반응</dt><dd>낮으면 밤에 들리는 것은 바람뿐입니다. 오르면 발자국과 연기가 보이고, 협곡의 연기 신호가 잦아지고, 아주 높으면 오늘 밤이나 내일 습격이나 짐승 떼가 옵니다.</dd></dl></div>
+<div class="stat"><h4>부품</h4><p class="what">잔해에서 건진 부품, 고쳐 놓은 기계, 옛 배의 기술에 관한 앎. 0에서 100까지.</p><dl><dt>오를 때</dt><dd>잔해 뒤지기, 거래, 고치기, 옛 글자 읽기.</dd><dt>내릴 때</dt><dd>무언가를 짓거나 고치는 데 쓸 때.</dd><dt>반응</dt><dd>처음엔 쓸 데를 모르는 쇠붙이입니다. 모이면 난로와 펌프와 등불을 고치고, 더 모이면 발전기와 통신기가 살아납니다.</dd></dl></div>
+<div class="stat wide"><h4>부상</h4><p class="what">당신의 몸이 상한 정도. 0에서 100까지. 다친 곳은 다음 장면에도 남습니다.</p><dl><dt>오를 때</dt><dd>싸움, 짐승, 추위, 무너지는 잔해.</dd><dt>내릴 때</dt><dd>끼니, 쉼, 하룻밤 잠, 치료. 먹거나 쉬거나 자거나 치료받으면 꼭 내려갑니다.</dd><dt>반응</dt><dd>조금이면 긁힌 데 몇 군데, 오르면 무거운 것을 들 때 아프고, 더 오르면 혼자 먼 길을 못 가고, 아주 높으면 누가 곁에 있어야 합니다.</dd></dl></div>
+  </div>
+  <p class="note">엔딩 열 가지도 이 줄을 봅니다. 조건은 적지 않습니다.</p>
+</section>
+
+<section class="sheet" id="play">
+  <h2>할 수 있는 일 <small>겨울까지 60일</small></h2>
+  <ul class="todo">
+    <li>잔해를 한 칸씩 뒤집니다. 무엇이 나올지, 누가 먼저 와 있을지는 들어가 봐야 압니다.</li>
+    <li>다섯 무리와 거래하고 편을 듭니다. 한 무리를 도우면 다른 무리가 압니다.</li>
+    <li>지붕을 올리고 창고를 채우고 함께 겨울을 날 사람을 데려옵니다. <a href="#numbers">숫자 설명 보기</a></li>
+    <li>산꼭대기의 푸른 불빛 쪽으로 가 봅니다. 길목은 마중네가 지킵니다.</li>
+    <li>떠날 길을 찾거나, 남을 길을 찾습니다. 엔딩은 열 가지이고 조건은 직접 찾아 주세요.</li>
+  </ul>
+  <h3 class="sub">단축어</h3>
+  <dl class="cmd">
+    <dt>/요약</dt><dd>지금까지의 일과 현재 상황 정리</dd>
+    <dt>/사칭교정</dt><dd>AI가 내 대사나 행동을 대신 썼을 때</dd>
+    <dt>/겨울채비</dt><dd>창고와 지붕과 사람 한눈에 보기</dd>
+    <dt>/하룻밤</dt><dd>일을 마치고 하루를 넘기기</dd>
+    <dt>/한걸음</dt><dd>전개가 너무 빠르거나 다들 너무 순할 때</dd>
+    <dt>/쉬어가기</dt><dd>사건 없이 한숨 돌리는 장면</dd>
+  </dl>
+  <h3 class="sub">추천 설정</h3>
+  <ul class="life">
+    <li>하이퍼챗 1.0, 최대 출력량 3배. 상태창이 잘리면 출력량을 더 올려 주세요.</li>
+    <li>채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요.</li>
+    <li>대사는 "큰따옴표", 행동은 *별표*로 적어 주세요.</li>
+  </ul>
+</section>
+
+<section class="sheet enter">
+  <h2>입장</h2>
+  <p>크랙에서 곧 공개합니다. 공개하면 이 단추가 열립니다.</p>
+  <span class="stamp" aria-disabled="true">공개 예정</span>
+</section>
+
+</main>
+
+<footer>
+  <p class="last">「승객 여러분, 좋은 겨울 되십시오.」</p>
+  <p>이 안내는 가상의 이야기를 소개합니다. 실제 업체, 인물, 단체와 관계가 없습니다. 등장인물은 전원 성인입니다.</p>
+</footer>
+
+<script>
+(function(){
+  var gate=document.getElementById('gate'),go=document.getElementById('goBtn');
+  var behind=document.querySelectorAll('header,nav,main,footer');
+  function lock(on){for(var i=0;i<behind.length;i++){behind[i].inert=on;}document.body.classList.toggle('gated',on);gate.hidden=!on;}
+  var saved=null;try{saved=sessionStorage.getItem('crash-in');}catch(e){}
+  if(saved===null){lock(true);go.focus();}
+  go.addEventListener('click',function(){
+    try{sessionStorage.setItem('crash-in','1');}catch(e){}
+    gate.classList.add('out');go.disabled=true;
+    var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function(){lock(false);},still?0:500);
+  });
+  var btns=document.querySelectorAll('.filter button'),groups=document.querySelectorAll('.faction');
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){
+    var f=this.getAttribute('data-f');
+    for(var j=0;j<btns.length;j++){btns[j].setAttribute('aria-pressed',btns[j]===this?'true':'false');}
+    for(var k=0;k<groups.length;k++){groups[k].hidden=!(f==='all'||groups[k].getAttribute('data-f')===f);}
+  });}
+})();
+</script>
+</body>
+</html>
