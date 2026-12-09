@@ -1,0 +1,78 @@
+/* 〈불시착한 사람, 여기 또 있습니다〉 사이트의 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-09).
+   공통 틀 crack-site.css 다음에 ?v= 꼬리로 부른다. 자리와 차례는 건드리지 않는다.
+   방향: 행성 불시착 생존물. 겨울밤의 짙은 남색 바탕에 천막 캔버스 결, 눈빛 크림 글자,
+   잔해 불씨의 주황(제목 그림의 주황)과 산꼭대기의 푸른 빛 둘째 강조. 판은 리벳 박힌 덧댄 철판,
+   꼬리표는 무전 기록 꼴(고정폭, 대문자, 넓은 자간), 머리 띠 아래는 천막 솔기 바느질 선.
+   다섯 무리 색은 카드 띠 색(card_불시착.json)에서 땄고 테두리·띠에만 쓴다(글자에 쓰지 않음).
+   움직이는 장식은 없다(푸른 빛도 깜박이지 않는 고정 빛).
+   대비(WCAG, 2026-12-09 잼): 글 #ece6da/바탕 #10151d 14.7:1·판2 #212b38 11.5:1, 흐린 글 #a9b2bf/판2 6.7:1,
+   주황 #ff8a3d/바탕 7.8:1·판2 6.1:1, 어두운 글 #1a0f06/주황 8.0:1, 푸른 빛 #8cc4f2/바탕 9.9:1·판2 7.7:1. 가장 낮은 것 6.1:1. */
+:root{
+  --bg:#10151d; --panel:#171e28; --panel2:#212b38; --line:rgba(236,230,218,.14);
+  --text:#ece6da; --muted:#a9b2bf; --accent:#ff8a3d; --accent-ink:#1a0f06; --accent2:#8cc4f2;
+  --c-majung:#6e96cd; --c-gomul:#c39b3c; --c-kkot:#a091c8; --c-bareun:#c2463f; --c-meon:#c8cdd4;
+  --font-head:"Do Hyeon","Noto Sans KR",sans-serif;
+  --font-label:"IBM Plex Mono","Noto Sans KR",ui-monospace,monospace;  /* 영문은 고정폭, 한글은 본문 글꼴로(고정폭 한글은 자간이 벌어져 보임) */
+  --label-case:uppercase; --label-track:.2em;
+  --radius:5px; --btn-radius:4px; --chip-radius:4px;
+  --frame:1px solid rgba(236,230,218,.18);
+  /* 천막 캔버스 결: 가로 올과 세로 올, 위쪽의 아주 옅은 푸른 하늘빛 */
+  --bg-art:radial-gradient(120% 60% at 50% -8%,rgba(140,196,242,.07),transparent 62%),
+           repeating-linear-gradient(0deg,rgba(255,255,255,.017) 0 1px,transparent 1px 3px),
+           repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px);
+  --head-mark:"";
+  /* 리벳 네 개(판의 네 귀) */
+  --rivets:radial-gradient(circle at 10px 10px,rgba(236,230,218,.30) 0 1.4px,rgba(0,0,0,.55) 2.1px,transparent 2.8px),
+           radial-gradient(circle at calc(100% - 10px) 10px,rgba(236,230,218,.30) 0 1.4px,rgba(0,0,0,.55) 2.1px,transparent 2.8px),
+           radial-gradient(circle at 10px calc(100% - 10px),rgba(236,230,218,.30) 0 1.4px,rgba(0,0,0,.55) 2.1px,transparent 2.8px),
+           radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),rgba(236,230,218,.30) 0 1.4px,rgba(0,0,0,.55) 2.1px,transparent 2.8px);
+  --seam:repeating-linear-gradient(90deg,rgba(236,230,218,.38) 0 9px,transparent 9px 15px);
+}
+
+/* 머리 띠 아래: 천막 솔기 */
+.topbar{border-bottom:0;box-shadow:0 1px 0 rgba(0,0,0,.55)}
+.topbar::after{content:"";display:block;height:2px;background:var(--seam)}
+.brand{letter-spacing:.02em}
+
+/* 무전 기록 꼬리표: 절 번호 앞의 푸른 신호 점(고정) */
+.sec-head .idx{color:var(--accent2)}
+.sec-head .idx::before{content:"";display:inline-block;width:7px;height:7px;margin-right:.6rem;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 3px rgba(140,196,242,.16);vertical-align:1px}
+.eyebrow{color:var(--accent2);letter-spacing:.06em}
+.strip b{color:var(--accent)}
+.strip span{font-family:var(--font-label);font-size:.8rem;letter-spacing:.04em}
+
+/* 덧댄 철판: 판마다 리벳 네 개와 위에서 아래로 옅어지는 쇠 빛 */
+.box{background:var(--rivets),linear-gradient(180deg,var(--panel2),var(--panel) 70%);background-repeat:no-repeat;border-color:rgba(236,230,218,.16)}
+.box .k{color:var(--accent2)}
+.fac{border-top:4px solid var(--fc)}
+.fac .em{width:48px;height:48px;opacity:1}
+.fac .origin{font-size:.8rem;letter-spacing:.02em;color:var(--muted)}
+
+/* 인물 카드 아래 무리 꼬리표: 무리 색 왼쪽 띠 */
+.pcard .tag{border-left:3px solid var(--fc,var(--line))}
+.pcard .tag img{width:14px;height:14px}
+.pcard .role{color:var(--accent)}
+.filters button{border-color:rgba(236,230,218,.22)}
+.filters button i{display:inline-block;width:8px;height:8px;border-radius:1px;background:var(--fc);margin-right:.45rem;vertical-align:1px}
+
+/* 장소 탭: 무전 채널 단추 */
+.ptabs button{font-family:var(--font-body)}
+.ptabs button small{font-family:var(--font-body);letter-spacing:0}
+.place .area{font-family:var(--font-body);color:var(--accent2);letter-spacing:.04em}
+/* 한글이 든 고정폭 꼬리표는 자간을 좁힘(넓은 자간은 영문 꼬리표에만) */
+.pm .path,.count{letter-spacing:.04em}
+
+/* 이용 안내 머리: 무전 기록지(푸른 줄, 고정폭 번호) */
+.manual>header{border-left:2px solid var(--accent2);padding-left:1rem;align-self:start}
+.manual>header .n{color:var(--accent2)}
+.manual>header .n::before{content:"TX ";color:var(--muted)}
+
+/* 상태창 보기: 잔해에서 건진 단말 화면 */
+.code{background:#0a0e14;border-color:rgba(140,196,242,.32);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.stat code,.cmd code{font-family:var(--font-label)}
+.ladder li{background:var(--panel2)}
+
+/* 입장: 위아래 솔기 */
+.enter{border:0;position:relative}
+.enter::before,.enter::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--seam)}
+.enter::before{top:0}.enter::after{bottom:0}
